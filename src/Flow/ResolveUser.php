@@ -54,7 +54,7 @@ final readonly class ResolveUser
             return null;
         }
 
-        // Rows linked before v14 have no tenant: they are adopted and backfilled on the first sign-in.
+        // Rows linked before v15 have no tenant: they are adopted and backfilled on the first sign-in.
         $stored = $row->entra_tenant_id === null ? null : strtolower($row->entra_tenant_id);
         if ($stored !== null && $stored !== $signIn->identity->tenantId) {
             throw new SignInDeniedException(DenialReason::TenantMismatch);
