@@ -12,8 +12,18 @@ Microsoft Entra ID SSO for Laravel (OAuth2 authorization code flow with PKCE + O
 
 ## Requirements
 
-- PHP 8.5, Laravel 13
-- A Microsoft Entra app registration (redirect URI `https://your-app.test/sso/microsoft/web/callback`)
+| Package | PHP | Laravel |
+|---|---|---|
+| v14.x | ^8.5 | ^13.0 |
+| v13.16 – v13.17 | ^8.5 | ^13.0 |
+| v13.0 – v13.15 | 8.3.\* \| 8.4.\* \| 8.5.\* | ^13.0 |
+
+You also need a Microsoft Entra app registration (redirect URI `https://your-app.test/sso/microsoft/web/callback`).
+
+### Upgrading to v14
+
+v14.0.0 is the same code as v13.17.0: PHP 8.5 and Laravel 13 are required, and the version moves to v14 to
+align with the codebar package fleet. Upgrade with `composer require codebar-ag/laravel-microsoft-entra-sso:^14.0`.
 
 ## Installation
 
