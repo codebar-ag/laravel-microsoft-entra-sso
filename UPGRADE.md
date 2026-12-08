@@ -1,5 +1,8 @@
 # Upgrade guide: v14 to v15
 
+Require `codebar-ag/laravel-microsoft-entra-sso:^15.0.1`. The tag v15.0.0 was created by mistake on the old code (identical to v14.1.0) and
+stays that way on Packagist; v15.0.1 is the first real v15 release.
+
 v15 is a restructuring without backwards compatibility: no shims, no deprecated aliases. Requirements: **PHP 8.5, Laravel 13**
 (unchanged from v14). "v14" below means the old API of v14.x, which is the same code as v13.17; coming from v13.x, follow this guide too.
 Work through the sections in order. Search your code base for `MicrosoftEntraSSO\`, `HasMicrosoftSSO`, `SSOAuthenticatable`,
