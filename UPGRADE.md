@@ -145,9 +145,10 @@ Every class is `final` and has `declare(strict_types=1)`; the extension points a
 
 ## 9. UI
 
-The Blade components (`x-microsoft-entra-sso::sso-button`) and the error view are removed, and the `microsoft-entra-sso-views` publish
-tag with them. Render your own button (a link to `route('microsoft-entra-sso.redirect', ['guard' => 'web'])`) and show
-`session(config('microsoft-entra-sso.error_flash_key'))`. The translation keys `button.*` and `error.page_title|auth_failed*` are gone;
+`x-microsoft-entra-sso::sso-button` stays, with the same `guard` and `label` props and the official Microsoft logo, but it no longer
+ships Tailwind classes or the inline error box: pass your own `class` and show `session(config('microsoft-entra-sso.error_flash_key'))`
+yourself. The error view is removed; the `microsoft-entra-sso-views` publish tag now only publishes the button. The translation keys
+`button.back_to_login` and `error.page_title|auth_failed*` are gone (`button.sign_in` stays);
 the remaining `error.*` keys are the sign-in failure messages (`SignInFailure::translationKey()`).
 
 ## 10. Behaviour changes worth testing

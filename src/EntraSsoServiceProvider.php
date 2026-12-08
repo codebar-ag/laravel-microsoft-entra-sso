@@ -28,6 +28,7 @@ final class EntraSsoServiceProvider extends ServiceProvider
         $this->registerRoutes();
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadJsonTranslationsFrom(__DIR__.'/../lang');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'microsoft-entra-sso');
         $this->registerPublishables();
     }
 
@@ -68,5 +69,9 @@ final class EntraSsoServiceProvider extends ServiceProvider
             __DIR__.'/../lang/en.json' => lang_path('en.json'),
             __DIR__.'/../lang/de.json' => lang_path('de.json'),
         ], 'microsoft-entra-sso-translations');
+
+        $this->publishes([
+            __DIR__.'/../resources/views' => resource_path('views/vendor/microsoft-entra-sso'),
+        ], 'microsoft-entra-sso-views');
     }
 }

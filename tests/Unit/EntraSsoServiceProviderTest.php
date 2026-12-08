@@ -7,6 +7,7 @@ namespace CodebarAg\MicrosoftEntraSSO\Tests\Unit;
 use CodebarAg\MicrosoftEntraSSO\EntraSsoServiceProvider;
 use CodebarAg\MicrosoftEntraSSO\Tests\TestCase;
 use Illuminate\Routing\Router;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -39,6 +40,30 @@ final class EntraSsoServiceProviderTest extends TestCase
     {
         self::assertCount(1, ServiceProvider::pathsToPublish(EntraSsoServiceProvider::class, 'microsoft-entra-sso-config'));
         self::assertCount(2, ServiceProvider::pathsToPublish(EntraSsoServiceProvider::class, 'microsoft-entra-sso-translations'));
+        self::assertCount(1, ServiceProvider::pathsToPublish(EntraSsoServiceProvider::class, 'microsoft-entra-sso-views'));
+    }
+
+    #[Test]
+    public function the_sign_in_button_links_to_the_redirect_route_with_the_official_microsoft_logo(): void
+    {
+        config(['microsoft-entra-sso.client_id' => 'client', 'microsoft-entra-sso.client_secret' => 'secret', 'microsoft-entra-sso.tenant_id' => 'tenant']);
+        $this->container()->setLocale('de');
+
+        $html = Blade::render('<x-microsoft-entra-sso::sso-button guard="web" class="btn" />');
+        $logo = (string) file_get_contents(dirname(__DIR__, 2).'/resources/images/microsoft-logo.svg');
+
+        self::assertStringContainsString('href="'.route('microsoft-entra-sso.redirect', ['guard' => 'web']).'"', $html);
+        self::assertStringContainsString('class="btn"', $html);
+        self::assertStringContainsString(trim($logo), $html);
+        self::assertStringContainsString('Mit Microsoft anmelden', $html);
+    }
+
+    #[Test]
+    public function the_sign_in_button_renders_nothing_without_credentials(): void
+    {
+        config(['microsoft-entra-sso.client_id' => null]);
+
+        self::assertSame('', trim(Blade::render('<x-microsoft-entra-sso::sso-button />')));
     }
 
     #[Test]

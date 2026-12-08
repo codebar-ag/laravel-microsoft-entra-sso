@@ -22,7 +22,7 @@ v14.x (or v13.x): follow [UPGRADE.md](UPGRADE.md). Background and decisions: [co
   `SSOLoginDenied`.
 - Focused exceptions implementing `SignInFailure` replace `SSOException`, `LoginDeniedException`, `TokenExchangeException`.
 - Removed: `MicrosoftEntraSSO::driver()`, `Factory`, `Provider`, the manager, `MicrosoftOAuthService`, the `HandlesMicrosoftSSO`
-  controller trait, `EnsureSSOEnabled`, the Blade components, the error view and the `microsoft-entra-sso-views` publish tag.
+  controller trait, `EnsureSSOEnabled` and the error view. The `sso-button` component stays, unstyled, with the official Microsoft logo.
 - Graph: `GraphProfileService` (`profile`, `groups`, `photo`, `isMemberOf`, also via the facade) with typed results replaces
   `MicrosoftGraphService`.
 - Every class is `final` with `declare(strict_types=1)`; the service provider is `EntraSsoServiceProvider`.

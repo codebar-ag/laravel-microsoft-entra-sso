@@ -34,8 +34,8 @@ php artisan vendor:publish --tag=microsoft-entra-sso-config
 php artisan migrate
 ```
 
-The package ships **no UI**. It redirects failed sign-ins to your login page with a translated message; you render the button and the
-message (see [Errors and the login page](#errors-and-the-login-page)).
+The package ships one unstyled sign-in button with the official Microsoft logo (see [Errors and the login page](#errors-and-the-login-page)).
+It redirects failed sign-ins to your login page with a translated message, which you render.
 
 Upgrading from v14 or v13? Read [UPGRADE.md](UPGRADE.md).
 
@@ -168,8 +168,14 @@ translated message under `error_flash_key`:
     <p role="alert">{{ session('microsoft_entra_sso_error') }}</p>
 @endif
 
-<a href="{{ route('microsoft-entra-sso.redirect', ['guard' => 'web']) }}">Sign in with Microsoft</a>
+<x-microsoft-entra-sso::sso-button guard="web" class="your-button-classes" />
 ```
+
+The button is a plain link to the redirect route with the **official Microsoft logo** (the unmodified SVG from Microsoft's
+[identity platform branding guidelines](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps),
+`resources/images/microsoft-logo.svg`) and the translated label `microsoft-entra-sso.button.sign_in`. It carries no CSS framework classes;
+pass your own `class`, or a different `label` key. It renders nothing while `client_id`, `client_secret` or `tenant_id` is missing.
+Publish the view with `php artisan vendor:publish --tag=microsoft-entra-sso-views` to change the markup; keep the logo as it is.
 
 Publish the translations with `php artisan vendor:publish --tag=microsoft-entra-sso-translations` (English and German included).
 Exceptions that are not sign-in failures (`ConfigurationException`, bugs) are not swallowed.
