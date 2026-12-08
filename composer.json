@@ -24,7 +24,7 @@
     ],
     "require": {
         "php": "^8.5",
-        "firebase/php-jwt": "^7.0",
+        "firebase/php-jwt": "^7.1",
         "illuminate/contracts": "^13.0",
         "illuminate/http": "^13.0",
         "illuminate/routing": "^13.0",
