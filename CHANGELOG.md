@@ -2,7 +2,10 @@
 
 All notable changes to `laravel-microsoft-entra-sso` will be documented in this file.
 
-## v15.0.0 - Unreleased
+## v15.0.1 - 2026-12-08
+
+The restructured release. Use `^15.0.1`: the tag **v15.0.0** was created by mistake earlier the same day on the
+old code (identical to v14.1.0), and Packagist keeps published versions immutable, so it cannot be replaced.
 
 A restructuring without backwards compatibility: no shims, no deprecated aliases. Still PHP ^8.5 and Laravel 13. Upgrading from
 v14.x (or v13.x): follow [UPGRADE.md](UPGRADE.md). Background and decisions: [concepts/v15.md](concepts/v15.md).
