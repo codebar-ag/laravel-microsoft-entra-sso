@@ -241,6 +241,9 @@ final class MicrosoftGraphService
             }
 
             $refresh = $identity->refresh_token;
+            if (! is_string($refresh) || $refresh === '') {
+                throw SSOException::userNotFound('missing-refresh-token');
+            }
 
             $tokens = $this->oauthService->refreshAccessToken($refresh);
             $user->updateMicrosoftTokens([
