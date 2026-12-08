@@ -80,7 +80,7 @@ final class CompleteSignInTest extends TestCase
     }
 
     #[Test]
-    public function it_adopts_and_backfills_an_identity_linked_before_v14(): void
+    public function it_adopts_and_backfills_an_identity_linked_before_v15(): void
     {
         $user = $this->userWithIdentity(tenant: null);
 

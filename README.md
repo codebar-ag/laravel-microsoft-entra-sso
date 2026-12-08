@@ -14,16 +14,17 @@ Microsoft Entra ID SSO for Laravel (OAuth2 authorization code flow with PKCE + O
 
 | Package | PHP | Laravel |
 |---|---|---|
-| v14.x | ^8.5 | ^13.0 |
+| v15.x | ^8.5 | ^13.0 |
+| v14.x (old API) | ^8.5 | ^13.0 |
 | v13.16 – v13.17 | ^8.5 | ^13.0 |
 | v13.0 – v13.15 | 8.3.\* \| 8.4.\* \| 8.5.\* | ^13.0 |
 
 You also need a Microsoft Entra app registration (redirect URI `https://your-app.test/sso/microsoft/web/callback`).
 
-### Upgrading to v14
+### Upgrading to v15
 
-v14.0.0 is the same code as v13.17.0: PHP 8.5 and Laravel 13 are required, and the version moves to v14 to
-align with the codebar package fleet. Upgrade with `composer require codebar-ag/laravel-microsoft-entra-sso:^14.0`.
+v15 is a restructuring without backwards compatibility and keeps PHP ^8.5 and Laravel 13. Coming from v14.x (the old API, same code
+as v13.17.0) or v13.x, follow [UPGRADE.md](UPGRADE.md), then `composer require codebar-ag/laravel-microsoft-entra-sso:^15.0`.
 
 ## Installation
 
@@ -36,7 +37,7 @@ php artisan migrate
 The package ships **no UI**. It redirects failed sign-ins to your login page with a translated message; you render the button and the
 message (see [Errors and the login page](#errors-and-the-login-page)).
 
-Upgrading from v13? Read [UPGRADE.md](UPGRADE.md).
+Upgrading from v14 or v13? Read [UPGRADE.md](UPGRADE.md).
 
 ## Configuration
 
@@ -155,7 +156,7 @@ user. With a single trusted directory the email is controlled by you, so `always
 combined with `always` is a `ConfigurationException`.
 
 A known identity (same object id) arriving from a different tenant is always refused (`DenialReason::TenantMismatch`). Rows linked by
-v13 have no stored tenant; they are adopted and the tenant is stored on the first v14 sign-in.
+v14 or earlier have no stored tenant; they are adopted and the tenant is stored on the first v15 sign-in.
 
 ## Errors and the login page
 

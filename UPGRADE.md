@@ -1,26 +1,27 @@
-# Upgrade guide: v13 to v14
+# Upgrade guide: v14 to v15
 
-v14 is a restructuring without backwards compatibility: no shims, no deprecated aliases. Requirements: **PHP 8.5, Laravel 13**.
+v15 is a restructuring without backwards compatibility: no shims, no deprecated aliases. Requirements: **PHP 8.5, Laravel 13**
+(unchanged from v14). "v14" below means the old API of v14.x, which is the same code as v13.17; coming from v13.x, follow this guide too.
 Work through the sections in order. Search your code base for `MicrosoftEntraSSO\`, `HasMicrosoftSSO`, `SSOAuthenticatable`,
 `SSOUser`, `SSOException` and `microsoft-entra-sso.` to find every place.
 
 ## 1. Database
 
 The table `microsoft_sso_identities` is unchanged. Run `php artisan migrate`: the existing add-column migration adds `entra_tenant_id`
-(it skips itself when the column exists, new installs get it from the create migration). Rows linked by v13 without a tenant are adopted
-on the first sign-in and the tenant is stored then. Personal Microsoft accounts linked by v13 stored the Graph id as `microsoft_id`,
+(it skips itself when the column exists, new installs get it from the create migration). Rows linked by v14 without a tenant are adopted
+on the first sign-in and the tenant is stored then. Personal Microsoft accounts linked by v14 stored the Graph id as `microsoft_id`,
 which is not the `oid` of the id token; those people are matched by email or registered again according to `email_linking`.
 
 ## 2. Configuration
 
 ```php
-// v13 defaults                                // v14 defaults
+// v14 defaults                                // v15 defaults
 'scopes' => [..., 'GroupMember.Read.All'],      'scopes' => ['openid', 'profile', 'email', 'User.Read'],
 'auto_register' => true,                        'auto_register' => false,   // + 'user_provisioner' => YourProvisioner::class
 'email_linking' => 'always',                    'email_linking' => 'never', // 'always' only with a single directory GUID
 ```
 
-| v13 | v14 |
+| v14 | v15 |
 | --- | --- |
 | `redirect_uri` | removed. The redirect URI is the callback route URL (`{prefix}/{guard}/callback`); register that in Entra. Restrict hosts with `allowed_redirect_hosts` |
 | `stateless` | removed (state, PKCE verifier and nonce always live in the session) |
@@ -37,7 +38,7 @@ middleware `EnsureSSOEnabled` (503 when unconfigured) is gone.
 ## 3. The user model
 
 ```php
-// v13
+// v14
 use CodebarAg\MicrosoftEntraSSO\Contracts\SSOAuthenticatable;
 use CodebarAg\MicrosoftEntraSSO\Traits\HasMicrosoftSSO;
 
@@ -46,7 +47,7 @@ class User extends Authenticatable implements SSOAuthenticatable
     use HasMicrosoftSSO;
 }
 
-// v14
+// v15
 use CodebarAg\MicrosoftEntraSSO\Concerns\HasMicrosoftIdentity;
 use CodebarAg\MicrosoftEntraSSO\Contracts\SsoUser;
 
@@ -56,7 +57,7 @@ class User extends Authenticatable implements SsoUser
 }
 ```
 
-| v13 trait method | v14 |
+| v14 trait method | v15 |
 | --- | --- |
 | `microsoftIdentity()` | same |
 | `hasMicrosoftSSOLinked()` | `isMicrosoftLinked()` |
@@ -73,13 +74,13 @@ Overriding `findOrCreateFromMicrosoft()` is replaced by one small contract. Find
 package; the provisioner only creates the user.
 
 ```php
-// v13
+// v14
 public static function findOrCreateFromMicrosoft(array $microsoftUser): static
 {
     // find by id, find by email (+ EmailLinkingPolicy), create ...
 }
 
-// v14
+// v15
 final class MicrosoftUserProvisioner implements UserProvisioner
 {
     public function create(SignIn $signIn): SsoUser
@@ -95,14 +96,14 @@ Logic you had in the override that ran on every sign-in (syncing attributes, ass
 ## 5. Login gate
 
 ```php
-// v13
+// v14
 public function allows(SSOUser $user, string $guard): bool { return in_array($user->tenantId, [...], true); }
 
-// v14
+// v15
 public function allows(SignIn $signIn, GuardConfig $guard): bool { return in_array($signIn->identity->tenantId, [...], true); }
 ```
 
-| v13 `SSOUser` | v14 |
+| v14 `SSOUser` | v15 |
 | --- | --- |
 | `$user->id` (Graph id) | `$signIn->profile->graphId` |
 | `$user->tenantId`, `$user->objectId` | `$signIn->identity->tenantId`, `$signIn->identity->objectId` (`EntraIdentity`, GUID validated, lowercase) |
@@ -113,7 +114,7 @@ public function allows(SignIn $signIn, GuardConfig $guard): bool { return in_arr
 
 ## 6. Events
 
-| v13 | v14 |
+| v14 | v15 |
 | --- | --- |
 | `SSOUserAuthenticated($user, $guard, array $microsoftUser)` | `SignedIn($user, SignIn $signIn, $guard)`, dispatched for **every** successful sign-in (also new users) |
 | `SSOUserRegistered(...)` | `UserRegistered($user, SignIn $signIn, $guard)` (additionally to `SignedIn`) |
@@ -130,7 +131,7 @@ The callback controller no longer catches `\Throwable`; bugs surface as bugs.
 
 ## 8. Entry points
 
-| v13 | v14 |
+| v14 | v15 |
 | --- | --- |
 | `MicrosoftEntraSSO::driver('microsoft')`, `Factory`, `Provider`, `MicrosoftEntraSSOManager` | removed. Inject `StartSignIn` / `CompleteSignIn`, or just use the routes |
 | `MicrosoftOAuthService` | `TokenClient`, `GraphClient`, `JwksClient`, `IdTokenValidator` (all stateless) |

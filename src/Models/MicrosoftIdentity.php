@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
  * The link between a local user and a Microsoft identity, plus the encrypted Graph tokens.
  *
  * @property string $microsoft_id the object id (oid)
- * @property string|null $entra_tenant_id the directory id (tid), null for rows linked before v14
+ * @property string|null $entra_tenant_id the directory id (tid), null for rows linked before v15
  * @property string|null $token
  * @property string|null $refresh_token
  * @property Carbon|null $token_expires_at
