@@ -2,9 +2,9 @@ name: linter
 
 on:
   push:
-    branches: [ main, v14 ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, v14, 'v14-**' ]
+    branches: [ main ]
 
 jobs:
   lint:
