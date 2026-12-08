@@ -1,20 +1,26 @@
 <?php
 
+declare(strict_types=1);
+
 namespace CodebarAg\MicrosoftEntraSSO\Facades;
 
-use CodebarAg\MicrosoftEntraSSO\Contracts\Factory;
-use CodebarAg\MicrosoftEntraSSO\MicrosoftEntraSSOManager;
+use CodebarAg\MicrosoftEntraSSO\Graph\GraphProfileService;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static \CodebarAg\MicrosoftEntraSSO\Contracts\Provider driver(?string $driver = null)
+ * Microsoft Graph for a signed-in user.
  *
- * @see MicrosoftEntraSSOManager
+ * @method static \CodebarAg\MicrosoftEntraSSO\Graph\GraphProfile profile(\CodebarAg\MicrosoftEntraSSO\Contracts\SsoUser $user)
+ * @method static list<\CodebarAg\MicrosoftEntraSSO\Graph\Group> groups(\CodebarAg\MicrosoftEntraSSO\Contracts\SsoUser $user)
+ * @method static string|null photo(\CodebarAg\MicrosoftEntraSSO\Contracts\SsoUser $user)
+ * @method static bool isMemberOf(\CodebarAg\MicrosoftEntraSSO\Contracts\SsoUser $user, string $groupId)
+ *
+ * @see GraphProfileService
  */
-class MicrosoftEntraSSO extends Facade
+final class MicrosoftEntraSSO extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
-        return Factory::class;
+        return GraphProfileService::class;
     }
 }
